@@ -39,3 +39,35 @@ def get_current_player(state):
     
     return 1 if x_count == o_count else 2
 
+class MCTSNode:
+    def __init__(self, state, parent=None, action=None, player=None):
+        self.state = state
+        self.parent = parent
+        self.action = action
+        self.player = player
+        self.children = []
+        visits = 0
+        wins = 0.0
+        self.untried_actions = available_actions(state)
+
+    def is_terminal(self):
+        winner = check_winner_state(self.state)
+        if winner is not None:
+            return winner # someone won
+        elif not available_actions(self.state):
+            return "draw"
+        else:
+            return None # still Playing
+        
+    def is_fully_expended(self):
+        return len(self.untried_actions) == 0
+    
+    def expand(self):
+        pass
+
+    def best_child(self):
+        pass
+
+
+
+
