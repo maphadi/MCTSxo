@@ -26,3 +26,16 @@ def available_actions(state):
                 empty.append((i,j))
     return empty
 
+def get_current_player(state):
+    x_count = 0
+    o_count = 0
+
+    for i in range(BOARD_SIZE):
+        for j in range(BOARD_SIZE):
+            if state[i][j] == 1:
+                x_count += 1
+            elif state[i][j]:
+                o_count += 1
+    
+    return 1 if x_count == o_count else 2
+
