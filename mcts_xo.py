@@ -63,11 +63,22 @@ class MCTSNode:
         return len(self.untried_actions) == 0
     
     def expand(self):
-        pass
+        action = self.untried_actions.pop()
+        new_state = deepcopy(self.state)
 
-    def best_child(self):
-        pass
+        player_to_move = get_current_player(self.state)
+        new_state[action[0]][action[1]] = player_to_move
 
+        child = MCTSNode(new_state, parent=self, player=player_to_move)
+        self.children.append(child)
 
+        return child
 
-
+    def best_child(self, c=1.4):
+        for child in self.children:
+            if child.visits == 0:
+                return child
+            
+        def ucb(child):
+            exploit = child.wins
+            
